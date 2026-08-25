@@ -45,7 +45,7 @@ sendButton.addEventListener("click", async function () {
         chatBox.appendChild(loadingMessage);
         
         // Send request to FastAPI
-        const response = await fetch("http://127.0.0.1:8000/chat", {
+        const response = await fetch("https://ai-chatbot-ifuw.onrender.com/chat", {
             method : "POST",
             headers : {
                 "Content-Type" : "application/json"
