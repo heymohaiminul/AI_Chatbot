@@ -1,0 +1,91 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container {
+    width:400px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#chat-box {
+    height: 400px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+#message {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+#send-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.user-message {
+    width: fit-content;
+    max-width: 80%;
+    margin: 8px 0 8px auto;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: #7C3AED;
+    color: white;
+}
+
+.ai-message {
+    width: fit-content;
+    max-width: 80%;
+    margin: 8px auto 8px 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    background-color: #A78BFA;
+    color: white;
+}
+
+/*If the screen width is 600px or less, run this CSS*/
+@media (max-width: 600px) {
+
+    .user-message,
+    .ai-message {
+        max-width: 90%;
+    }
+
+    #message {
+        font-size: 16px;
+    }
+
+}
