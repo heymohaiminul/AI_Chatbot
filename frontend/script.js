@@ -90,7 +90,7 @@ sendButton.addEventListener("click", async function () {
 
       fullResponse += chunk;
 
-      aiMessage.textContent = fullResponse;
+      aiMessage.innerHTML = marked.parse(fullResponse);
     }
 
     // Save AI response
