@@ -1,6 +1,7 @@
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from openai import OpenAI
 from dotenv import load_dotenv
@@ -27,15 +28,22 @@ class ChatRequest(BaseModel):
     history: list
 
 @app.post("/chat")
-def chat(request: ChatRequest):
-
-    response = client.chat.completions.create(
-        model = "openrouter/free",
-        messages=request.history
+def chat(request: ChatRequest): 
+ 
+    def generate(): 
+        response = client.chat.completions.create( 
+            model="openrouter/free", 
+            messages=request.history, 
+            stream=True 
+        ) 
+ 
+        for chunk in response: 
+            content = chunk.choices[0].delta.content 
+ 
+            if content: 
+                yield content 
+ 
+    return StreamingResponse( 
+        generate(), 
+        media_type="text/plain" 
     )
-
-    reply = response.choices[0].message.content
-
-    return {
-        "reply": reply
-    }
